@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tamir & Alım-Satım — Hüso Demo</title>
+<meta name="description" content="Telefon tamir ve alım-satım demo site — Hüso canlı destek entegre." />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container navbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">📱</div>
+      <div>
+        <h1>Tamir & Alım‑Satım</h1>
+        <small id="tagline">Profesyonel servis — garantiyle</small>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Ana menü">
+      <ul>
+        <li><a href="#home">Ana Sayfa</a></li>
+        <li><a href="#services">Hizmetler</a></li>
+        <li><a href="#products">Ürünler</a></li>
+        <li><a href="#gallery">Galeri</a></li>
+        <li><a href="#contact">İletişim</a></li>
+      </ul>
+    </nav>
+
+    <div class="tools">
+      <div class="search"><input id="globalSearch" placeholder="Ara..."></div>
+      <button class="btn btn-ghost" id="langBtn">EN</button>
+      <button class="btn btn-ghost" id="themeBtn">🌙</button>
+      <button class="btn btn-primary" onclick="openAdmin()">Admin</button>
+      <button class="cart-fab" id="cartFab" onclick="toggleCartPanel()">🛒 <span id="fabCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-inner container">
+      <div class="hero-card">
+        <h2>Hızlı & Güvenilir Telefon Tamiri — Garantiyle</h2>
+        <p class="hero-desc">Orijinal veya yüksek kaliteli parçalar, uzman teknisyenler. Alım‑satım & ikinci el değerlendirme.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="scrollToSection('products')">Mağazayı Gör</button>
+          <button class="btn btn-ghost" onclick="openQuick()">Hızlı Teklif</button>
+          <button class="btn btn-ghost" onclick="openPaymentDemo()">Ödeme (Demo)</button>
+        </div>
+      </div>
+
+      <aside class="aside-card">
+        <h4>Hızlı Randevu</h4>
+        <input id="quick_model" placeholder="Model (örn: iPhone 12)">
+        <select id="quick_service"><option>Ekran Değişimi</option><option>Batarya</option><option>Yazılım</option></select>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn btn-primary" onclick="submitQuick()">Gönder</button>
+          <button class="btn btn-ghost" onclick="openContact()">İletişim</button>
+        </div>
+        <div style="margin-top:12px" class="small-muted">WhatsApp: <a href="https://wa.me/9053444883746" target="_blank">+90 534 488 37 46</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="services" class="section container">
+    <div class="head"><div class="title">Hizmetlerimiz</div><div class="subtitle">Ekran, batarya, anakart, yazılım.</div></div>
+    <div class="services-grid">
+      <div class="service"><div class="icon">📺</div><h4>Ekran Değişimi</h4><div class="small-muted">Orijinal cam veya kaliteli muadil.</div></div>
+      <div class="service"><div class="icon">🔋</div><h4>Batarya</h4><div class="small-muted">Test edilmiş batarya değişimi.</div></div>
+      <div class="service"><div class="icon">🔧</div><h4>Anakart</h4><div class="small-muted">Yonga seviyesi onarım.</div></div>
+      <div class="service"><div class="icon">💾</div><h4>Yazılım</h4><div class="small-muted">Veri kurtarma, kurulum.</div></div>
+    </div>
+  </section>
+
+  <section id="products" class="section container">
+    <div class="head">
+      <div><div class="title">Mağaza & İkinci El</div><div class="subtitle">Test edilmiş cihazlar, garanti.</div></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="filterSearch" class="filter" placeholder="Model, marka ara...">
+        <select id="filterBrand" class="select"><option value="">Tümü</option></select>
+        <select id="sortBy" class="sort"><option value="new">Yeni</option><option value="price-asc">Fiyat ↑</option><option value="price-desc">Fiyat ↓</option></select>
+        <button class="btn btn-ghost" onclick="openAdmin()">Ürün Ekle</button>
+      </div>
+    </div>
+    <div id="productsGrid" class="products-grid"></div>
+    <div style="text-align:center;margin-top:18px"><button id="loadMoreBtn" class="btn btn-primary" onclick="loadMore()">Daha Fazla Yükle</button></div>
+  </section>
+
+  <section id="campaign" class="section container">
+    <div class="campaign">
+      <h3>Haftanın Kampanyası</h3>
+      <p class="small-muted">Ekran değişimlerinde <strong>%20</strong> indirim.</p>
+      <div class="countdown" id="countdown"><div class="box"><div id="cdDays">0</div><div class="small-muted">Gün</div></div><div class="box"><div id="cdHours">0</div><div class="small-muted">Saat</div></div><div class="box"><div id="cdMins">0</div><div class="small-muted">Dakika</div></div><div class="box"><div id="cdSecs">0</div><div class="small-muted">Saniye</div></div></div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section container">
+    <div class="head"><div class="title">Müşteri Yorumları</div><div class="subtitle">Gerçek geri bildirimler</div></div>
+    <div id="testiWrap" class="testimonials"></div>
+  </section>
+
+  <section id="gallery" class="section container">
+    <div class="title">Galeri — Öncesi / Sonrası</div>
+    <div id="galleryGrid" class="gallery"></div>
+  </section>
+
+  <section id="faq" class="section container">
+    <div class="title">SSS</div>
+    <div class="faq">
+      <div class="item"><div class="q" onclick="toggleFaq(this)">Tamir süresi ne kadar?</div><div class="a">Genellikle 1 iş günü.</div></div>
+      <div class="item"><div class="q" onclick="toggleFaq(this)">Garanti var mı?</div><div class="a">Evet, 3-12 ay.</div></div>
+      <div class="item"><div class="q" onclick="toggleFaq(this)">Ödeme seçenekleri?</div><div class="a">Nakit, kart, online (demo).</div></div>
+    </div>
+  </section>
+
+  <section id="blog" class="section container">
+    <div class="title">Blog & İpuçları</div>
+    <div id="blogGrid" class="blog-grid"></div>
+  </section>
+
+  <section id="contact" class="section container">
+    <div class="head"><div class="title">İletişim</div><div class="subtitle">Hızlı dönüş sağlanır</div></div>
+    <div class="contact-grid">
+      <div>
+        <form id="contactForm">
+          <label class="small">Adınız</label><input id="contactName" required>
+          <label class="small">E‑posta</label><input id="contactEmail" type="email" required>
+          <label class="small">Mesaj</label><textarea id="contactMsg" rows="6"></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-primary" type="submit">Gönder</button><button class="btn btn-ghost" type="button" onclick="openPaymentDemo()">Ödeme</button></div>
+        </form>
+      </div>
+      <aside class="contact-card">
+        <h4>İletişim Bilgileri</h4>
+        <p class="small-muted">Tel: <a href="tel:+9053444883746">+90 534 488 37 46</a></p>
+        <p class="small-muted">E‑posta: <a href="mailto:info@example.com">info@example.com</a></p>
+        <div style="margin-top:10px" class="socials">
+          <a class="social" href="https://instagram.com/hsyn_yarg42" target="_blank" title="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z" fill="none" stroke="currentColor"/></svg>
+          </a>
+          <a class="social" href="https://facebook.com/HuseyinYargi" target="_blank" title="Facebook">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 2h-3a4 4 0 0 0-4 4v3H8v4h3v8h4v-8h3l1-4h-4V6a1 1 0 0 1 1-1h3z" fill="none" stroke="currentColor"/></svg>
+          </a>
+          <a class="social" href="#" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 4h4v16H4zM8 4h8v2H8zM12 10h4v10h-4z" fill="none" stroke="currentColor"/></svg></a>
+          <a class="social" href="#" title="YouTube"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M23 7s-.2-1.4-.8-2c-.7-.8-1.6-.8-2-0.9C17.9 4 12 4 12 4s-5.9 0-8.2.1c-.4 0-1.3.1-2 .9C1.2 5.6 1 7 1 7S1 8.6 1.2 10.1c.1 1.2.5 2.1 1 2.6.7.7 1.6.7 2 .8C6 14 12 14 12 14s5.9 0 8.2-.1c.4 0 1.3-.1 2-.9.6-.6.8-2 .8-2s.2-1.4.2-2.1c0-.7-.2-2.1-.2-2.1z" fill="none" stroke="currentColor"/></svg></a>
+          <a class="social" href="#" title="TikTok"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 8v8a4 4 0 1 0 4-4V6h3" fill="none" stroke="currentColor"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<div id="cart-panel" aria-hidden="true"></div>
+<div id="lightbox" style="display:none" role="dialog" aria-hidden="true"><img id="lightImage" src="" alt=""></div>
+
+<div id="modal" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;z-index:1600">
+  <div style="background:linear-gradient(180deg,#071227,#051222);padding:18px;border-radius:12px;max-width:920px;width:94%;color:#eef9ff">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="modalTitle">Başlık</h3>
+      <div><button class="btn btn-ghost" onclick="closeModal()">Kapat</button></div>
+    </div>
+    <div id="modalBody" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<div id="paymentDemo" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;z-index:1650">
+  <div style="background:linear-gradient(180deg,#071227,#051222);padding:18px;border-radius:12px;max-width:480px;width:94%;color:#eef9ff">
+    <h3>Ödeme (Demo)</h3>
+    <p class="small-muted">Sepet toplamı: <strong id="demoTotal">0</strong></p>
+    <input id="cardName" placeholder="Kart üzerindeki isim">
+    <input id="cardNumber" placeholder="Kart numarası">
+    <div style="display:flex;gap:8px">
+      <input placeholder="MM/YY" style="flex:1">
+      <input placeholder="CVV" style="width:120px">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btn-primary" onclick="simulateCheckout()">Ödeme Yap (Demo)</button>
+      <button class="btn btn-ghost" onclick="closePaymentDemo()">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="huso" aria-hidden="false">
+  <button id="husoBtn" title="Hüso ile konuş" onclick="toggleHuso()">🤖 Hüso</button>
+  <div id="husoPanel" style="display:none">
+    <div class="huso-header">Hüso — Canlı Destek <button class="btn btn-ghost" onclick="toggleHuso()">✕</button></div>
+    <div id="husoMessages" class="huso-messages" role="log" aria-live="polite"></div>
+    <div style="display:flex;gap:8px;padding:8px">
+      <input id="husoInput" placeholder="Mesajınızı yazın..." aria-label="Mesaj">
+      <button class="btn btn-primary" onclick="sendHuso()">Gönder</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><div style="font-weight:800">Tamir & Alım-Satım</div><div class="small-muted">© <span id="year"></span> — Tüm hakları saklıdır.</div></div>
+    <nav class="socials" aria-label="Sosyal medya">
+      <a class="social-anim" href="https://instagram.com/hsyn_yarg42" target="_blank" title="Instagram">Instagram</a>
+      <a class="social-anim" href="https://facebook.com/HuseyinYargi" target="_blank" title="Facebook">Facebook</a>
+      <a class="social-anim" href="#" title="LinkedIn">LinkedIn</a>
+      <a class="social-anim" href="#" title="YouTube">YouTube</a>
+      <a class="social-anim" href="#" title="TikTok">TikTok</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
